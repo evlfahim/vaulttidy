@@ -12,7 +12,15 @@
     "forceConsistentCasingInFileNames": true,
     "verbatimModuleSyntax": true,
     "outDir": "dist",
-    "types": ["vite/client"]
+    "types": [
+      "vite/client"
+    ]
   },
-  "include": ["core/src", "web/src", "vite.config.ts", "vitest.config.ts"]
+  "include": [
+    "core/src",
+    "web/src",
+    "cli",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ]
 }
