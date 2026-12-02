@@ -17,6 +17,7 @@
     ]
   },
   "include": [
+    "plugin",
     "core/src",
     "web/src",
     "cli",

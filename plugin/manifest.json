@@ -1,0 +1,8 @@
+{
+  "id": "vaulttidy",
+  "name": "VaultTidy",
+  "version": "0.1.0",
+  "description": "Local-first vault tidy: flags stale, unlinked or unreviewed notes and proposes one-click fixes",
+  "author": "VaultTidy",
+  "isDesktopOnly": false
+}

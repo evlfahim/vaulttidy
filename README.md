@@ -26,3 +26,21 @@ npm run cli -- apply <vaultPath> [--stale-days N] [--dry-run] [--yes]
 ## Web UI
 
 `npm run dev` opens the batch queue: stats header, dry-run toggle, Apply all / Undo / Reset, per-proposal cards with diff previews.
+
+## Obsidian plugin
+
+The plugin lives in `plugin/` and is a thin adapter over the core engine (pure TS, no Obsidian imports in `core/`).
+
+Build:
+
+```sh
+npm run plugin:build   # bundles plugin/main.ts -> plugin/dist/main.js
+```
+
+Install: copy `plugin/dist/main.js`, `plugin/manifest.json` and `plugin/styles.css` into your vault's `.obsidian/plugins/vaulttidy/` folder, then enable "VaultTidy" in Settings → Community plugins.
+
+Commands (Command palette):
+- `VaultTidy: Scan vault and show proposals` — opens a modal listing flagged notes and proposals, with an "Apply all" button.
+- `VaultTidy: Apply all proposals` — applies proposals directly (archive moves files into `archive/`).
+
+Settings tab (Settings → VaultTidy): stale threshold (days), review field, archive threshold (days), optional hub note path.
