@@ -1,8 +1,22 @@
 # VaultTidy
 
-Local-first vault tidy: scans your notes, flags stale, unlinked or unreviewed files, and ends in one-click archive / rewrite / link / mark-reviewed fixes — instead of leaving you staring at a graph.
+**A local-first vault tidy that scans your notes, flags stale, unlinked or unreviewed files, and ends in one-click archive / rewrite / link / mark-reviewed fixes — instead of leaving you staring at a graph.**
 
 No network, no accounts: VaultTidy reads and writes only your vault.
+
+![VaultTidy desktop](docs/screenshots/desktop.png)
+
+![VaultTidy mobile](docs/screenshots/mobile.png)
+
+## Why VaultTidy?
+
+| Alternative | What it does | What it misses |
+| --- | --- | --- |
+| Graph views (Obsidian graph, etc.) | Show structure | Never act on it — you still do the cleanup |
+| LLM wiki plugins | Generate notes | Don't maintain hygiene over time |
+| Manual vault audits | Work once | Get abandoned after one pass |
+
+VaultTidy turns the audit into a queue of one-click fixes, ordered by impact.
 
 ## Features
 
@@ -14,18 +28,19 @@ No network, no accounts: VaultTidy reads and writes only your vault.
 - **Rule-based scoring** orders the queue by impact
 - **Optional local LLM** (Ollama) for rewrite suggestions, with a rule-based fallback
 - **CLI and web UI** sharing one core engine; Obsidian plugin adapter on top
+- **Local-first**: reads/writes only the vault, no network or accounts
 
 ## Requirements
 
 - Node.js 20+
 - (Optional) [Ollama](https://ollama.com) running locally for LLM rewrite suggestions
 
-## Install & run locally
+## Install & run
 
 ```sh
 npm install
 npm run dev        # web UI (Vite)
-npm test           # Vitest (53 tests)
+npm test           # Vitest
 npm run build      # typecheck + production build
 ```
 
