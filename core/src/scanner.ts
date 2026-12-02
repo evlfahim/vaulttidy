@@ -8,6 +8,10 @@ export interface VaultFS {
   list(dir: string): Promise<{ name: string; isDirectory: boolean }[]>;
   /** Read a file's text content. */
   readFile(path: string): Promise<string>;
+  /** Write a file's text content (optional; required for apply). */
+  writeFile?(path: string, content: string): Promise<void>;
+  /** Delete a file (optional; required for archive). */
+  deleteFile?(path: string): Promise<void>;
 }
 
 export interface ParsedFrontmatter {
@@ -181,5 +185,11 @@ export class MemoryVaultFS implements VaultFS {
     const c = this.files.get(path.replace(/^\.\//, ''));
     if (c === undefined) throw new Error(`File not found: ${path}`);
     return c;
+  }
+  async writeFile(path: string, content: string) {
+    this.files.set(path.replace(/^\.\//, ''), content);
+  }
+  async deleteFile(path: string) {
+    this.files.delete(path.replace(/^\.\//, ''));
   }
 }
