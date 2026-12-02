@@ -26,7 +26,7 @@ TypeScript/Node core engine + plain web UI (Vite), zero required services; Obsid
 Obsidian plugin: core engine is UI-agnostic (pure TS, no Obsidian imports); the plugin is a thin adapter that mounts the web UI/commands and calls the core
 
 ## Steps
-- [ ] 1. Scaffold TypeScript project with Vite, Vitest and a core/ package with no UI imports
+- [x] 1. Scaffold TypeScript project with Vite, Vitest and a core/ package with no UI imports
 - [ ] 2. Implement vault scanner that walks .md files and parses frontmatter, wikilinks and dates
 - [ ] 3. Build graph builder that computes inbound/outbound link counts and orphans
 - [ ] 4. Implement rule engine: stale (>N days), unlinked (0 inbound), unreviewed (missing review date)
