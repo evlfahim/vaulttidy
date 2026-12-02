@@ -11,3 +11,4 @@ export const DEFAULT_CONFIG: VaultTidyConfig = {
 export * from './scanner';
 export * from './graph';
 export * from './rules';
+export * from './scoring';
