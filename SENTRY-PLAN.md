@@ -36,4 +36,4 @@ Obsidian plugin: core engine is UI-agnostic (pure TS, no Obsidian imports); the 
 - [x] 8. Add optional local LLM (Ollama) for rewrite suggestions, with rule-based fallback
 - [x] 9. Add CLI entry point (vaulttidy scan/apply) sharing the core engine
 - [x] 10. Add Obsidian plugin adapter: commands + settings panel calling the core
-- [ ] 11. Write README with how to run locally, how to use the CLI, and how to install the plugin
+- [x] 11. Write README with how to run locally, how to use the CLI, and how to install the plugin

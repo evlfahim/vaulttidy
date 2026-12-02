@@ -8,8 +8,9 @@
 import path from 'node:path';
 import {
   scanVault, buildGraph, evaluateRules, buildQueue, buildProposals,
-  BatchQueue, NodeVaultFS, totalImpact, VERSION,
+  BatchQueue, totalImpact, VERSION,
 } from '@vaulttidy/core';
+import { NodeVaultFS } from '@vaulttidy/core/src/node-fs';
 
 export interface CliOptions {
   command: 'scan' | 'apply' | 'help' | 'version';
