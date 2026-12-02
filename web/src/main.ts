@@ -1,4 +1,4 @@
-import { VERSION, scanVault, buildGraph, evaluateRules, buildQueue, buildProposals, BatchQueue, MemoryVaultFS } from '@vaulttidy/core';
+import { VERSION, scanVault, buildGraph, evaluateRules, buildQueue, buildProposals, BatchQueue, MemoryVaultFS, enrichRewriteProposals, OllamaLLM } from '@vaulttidy/core';
 
 const SAMPLE: Record<string, string> = {
   'index.md': '# Home\n\n## Linked notes\n- [[Project Alpha]]\n',
@@ -30,7 +30,8 @@ async function refresh() {
   const graph = buildGraph(scan);
   const ruleResult = evaluateRules(scan, graph, { staleDays: 90 });
   state.queueScored = buildQueue(scan, graph, ruleResult);
-  state.proposals = buildProposals(scan, graph, ruleResult, { staleDays: 90 });
+  const raw = buildProposals(scan, graph, ruleResult, { staleDays: 90 });
+  state.proposals = await enrichRewriteProposals(raw, scan.notes, new OllamaLLM());
   state.queue = new BatchQueue(state.fs, state.proposals);
   state.queue.dryRun = state.dryRun;
   render();
@@ -75,6 +76,7 @@ function render() {
                 ${scored ? `<span class="score">${scored.score} pts</span>` : ''}
               </div>
               <p class="desc">${escapeHtml(p.description)}</p>
+              ${p.suggestion ? `<div class="suggestion"><span class="sug-src">${p.suggestionSource === 'llm' ? 'LLM' : 'rule-based'}</span>${escapeHtml(p.suggestion)}</div>` : ''}
               <pre class="diff">${escapeHtml(p.preview)}</pre>
               <div class="card-foot">
                 <span class="path">${escapeHtml(p.path)}</span>

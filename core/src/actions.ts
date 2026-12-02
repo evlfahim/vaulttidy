@@ -26,6 +26,10 @@ export interface ActionProposal {
   /** Human-readable preview (unified-diff-ish). */
   preview: string;
   changes: FileChange[];
+  /** Optional LLM/fallback rewrite suggestion. */
+  suggestion?: string;
+  /** Where the suggestion came from. */
+  suggestionSource?: 'llm' | 'fallback';
 }
 
 export interface ActionConfig {

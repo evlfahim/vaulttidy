@@ -34,3 +34,5 @@ header h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.02em; }
 .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; }
 .path { font-size: 0.75rem; color: #6b7280; font-family: ui-monospace, monospace; }
 .empty { color: #6b7280; text-align: center; padding: 40px; }
+.suggestion { margin: 8px 0; padding: 8px 10px; background: #f6f8fa; border-left: 3px solid #7c3aed; border-radius: 4px; font-size: 13px; white-space: pre-wrap; }
+.sug-src { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; background: #7c3aed; border-radius: 3px; padding: 1px 5px; margin-right: 6px; vertical-align: middle; }
