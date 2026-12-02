@@ -82,7 +82,7 @@ export function scoreNote(note: NoteFile, findings: Finding[], config: ScoringCo
 /** Build the prioritized queue: notes with findings, ordered by score desc. */
 export function buildQueue(
   scan: ScanResult,
-  graph: NoteGraph,
+  _graph: NoteGraph,
   ruleResult: RuleResult,
   config: ScoringConfig = {},
 ): ScoredNote[] {

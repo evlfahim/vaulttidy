@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { scanVault, MemoryVaultFS } from './scanner';
 import { buildGraph } from './graph';
 import { evaluateRules } from './rules';
-import { buildQueue, scoreNote, totalImpact } from './scoring';
+import { buildQueue, totalImpact } from './scoring';
 
 const NOW = new Date('2026-12-02T00:00:00Z');
 
