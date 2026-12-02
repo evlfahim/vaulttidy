@@ -34,6 +34,6 @@ Obsidian plugin: core engine is UI-agnostic (pure TS, no Obsidian imports); the 
 - [x] 6. Implement action proposals: archive, rewrite, link, mark-reviewed, each with a preview diff
 - [x] 7. Add batch queue UI with one-click apply, undo and dry-run mode
 - [x] 8. Add optional local LLM (Ollama) for rewrite suggestions, with rule-based fallback
-- [ ] 9. Add CLI entry point (vaulttidy scan/apply) sharing the core engine
+- [x] 9. Add CLI entry point (vaulttidy scan/apply) sharing the core engine
 - [ ] 10. Add Obsidian plugin adapter: commands + settings panel calling the core
 - [ ] 11. Write README with how to run locally, how to use the CLI, and how to install the plugin
