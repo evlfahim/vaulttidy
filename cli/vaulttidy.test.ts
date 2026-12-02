@@ -63,3 +63,32 @@ describe('run', () => {
     expect(after).toBe(before);
   });
 });
+
+describe('missing vault and confirmation', () => {
+  it('exits non-zero with clear error for missing vault', async () => {
+    const lines: string[] = [];
+    const code = await run(['scan', '/nonexistent-vault-xyz'], (s) => lines.push(s));
+    expect(code).toBe(2);
+    expect(lines.join('\n')).toContain('vault not found');
+  });
+
+  it('apply prompts and aborts when user says no', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'vaulttidy-cli-'));
+    await fs.writeFile(path.join(dir, 'Old.md'), '---\nupdated: 2020-01-01\n---\n# Old\n');
+    const lines: string[] = [];
+    const code = await run(['apply', dir], (s) => lines.push(s), async () => false);
+    expect(code).toBe(0);
+    expect(lines.join('\n')).toContain('Aborted');
+    await expect(fs.access(path.join(dir, 'Old.md'))).resolves.toBeUndefined();
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+
+  it('apply prompts and applies when user says yes', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'vaulttidy-cli-'));
+    await fs.writeFile(path.join(dir, 'Old.md'), '---\nupdated: 2020-01-01\n---\n# Old\n');
+    const code = await run(['apply', dir], () => {}, async () => true);
+    expect(code).toBe(0);
+    await expect(fs.access(path.join(dir, 'archive', 'Old.md'))).resolves.toBeUndefined();
+    await fs.rm(dir, { recursive: true, force: true });
+  });
+});

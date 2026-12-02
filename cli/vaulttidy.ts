@@ -6,6 +6,8 @@
  *   vaulttidy apply <vaultPath> [--stale-days N] [--dry-run] [--yes]
  */
 import path from 'node:path';
+import { promises as nodeFs } from 'node:fs';
+import readline from 'node:readline';
 import {
   scanVault, buildGraph, evaluateRules, buildQueue, buildProposals,
   BatchQueue, totalImpact, VERSION,
@@ -61,13 +63,25 @@ Options:
   --version, -v    Show version
 `;
 
-export async function run(argv: string[], out: (s: string) => void = (s) => console.log(s)): Promise<number> {
+export async function run(
+  argv: string[],
+  out: (s: string) => void = (s) => console.log(s),
+  ask: (question: string) => Promise<boolean> = defaultAsk,
+): Promise<number> {
   const opts = parseArgs(argv);
   if (opts.command === 'help') { out(HELP); return 0; }
   if (opts.command === 'version') { out(VERSION); return 0; }
   if (!opts.vaultPath) { out('Error: vault path required\n\n' + HELP); return 2; }
 
   const vaultPath = path.resolve(opts.vaultPath);
+  try {
+    const st = await nodeFs.stat(vaultPath);
+    if (!st.isDirectory()) throw new Error('not a directory');
+  } catch {
+    out(`Error: vault not found: ${vaultPath}`);
+    return 2;
+  }
+
   const fs = new NodeVaultFS(vaultPath);
   const scan = await scanVault(fs);
   const graph = buildGraph(scan);
@@ -102,12 +116,28 @@ export async function run(argv: string[], out: (s: string) => void = (s) => cons
   if (opts.command === 'scan') return 0;
 
   // apply
+  if (proposals.length === 0) return 0;
+  if (!opts.yes && !opts.dryRun) {
+    const ok = await ask(`Apply ${proposals.length} proposal(s) to ${vaultPath}? [y/N] `);
+    if (!ok) { out('Aborted — no changes written.'); return 0; }
+  }
   const batch = new BatchQueue(fs, proposals);
   batch.dryRun = opts.dryRun;
   await batch.applyAll();
   out('');
   out(opts.dryRun ? `Dry-run: ${batch.appliedCount} proposals recorded (no changes written).` : `Applied ${batch.appliedCount} proposals.`);
   return 0;
+}
+
+async function defaultAsk(question: string): Promise<boolean> {
+  if (!process.stdin.isTTY) return false;
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await new Promise<string>((resolve) => rl.question(question, resolve));
+    return /^(y|yes)$/i.test(answer.trim());
+  } finally {
+    rl.close();
+  }
 }
 
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${path.resolve(process.argv[1])}`).href;
