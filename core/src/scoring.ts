@@ -5,6 +5,7 @@
 import type { NoteFile, ScanResult } from './scanner';
 import type { NoteGraph } from './graph';
 import type { Finding, RuleResult, RuleId } from './rules';
+import { isArchivedPath } from './rules';
 
 export interface ScoreBreakdown {
   rule: RuleId;
@@ -35,6 +36,8 @@ export interface ScoringConfig {
   unlinkedPoints?: number;
   /** Bonus per additional triggered rule beyond the first. */
   compoundBonusPerRule?: number;
+  /** Archive directory; archived notes are excluded (default 'archive'). */
+  archiveDir?: string;
 }
 
 const DEFAULTS = {
@@ -86,11 +89,13 @@ export function buildQueue(
   ruleResult: RuleResult,
   config: ScoringConfig = {},
 ): ScoredNote[] {
+  const archiveDir = config.archiveDir ?? 'archive';
   const notesByPath = new Map(scan.notes.map((n) => [n.path, n]));
   const queue: ScoredNote[] = [];
   for (const [path, ruleIds] of ruleResult.byPath) {
     const note = notesByPath.get(path);
     if (!note) continue;
+    if (isArchivedPath(path, archiveDir)) continue;
     const findings = ruleResult.findings.filter((f) => f.path === path && ruleIds.includes(f.rule));
     queue.push(scoreNote(note, findings, config));
   }

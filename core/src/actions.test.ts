@@ -110,3 +110,18 @@ describe('applyProposal', () => {
     expect(await fs.readFile('archive/old.md')).toContain('body');
   });
 });
+
+describe('archive skipping', () => {
+  it('does not propose actions for archived notes', async () => {
+    const files = {
+      'archive/old.md': '---\ntitle: Old\n---\nNo links',
+      'a.md': '---\ntitle: A\n---\nBody',
+      'b.md': '---\nreviewed: 2026-11-30\n---\nBody [[a]]',
+    };
+    const scan = await scanVault(new MemoryVaultFS(files));
+    const graph = buildGraph(scan);
+    const rules = evaluateRules(scan, graph, { staleDays: 30 }, NOW);
+    const proposals = buildProposals(scan, graph, rules, { staleDays: 30 }, NOW);
+    expect(proposals.filter((p) => p.path === 'archive/old.md')).toHaveLength(0);
+  });
+});

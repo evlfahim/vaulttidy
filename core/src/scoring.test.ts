@@ -58,3 +58,15 @@ describe('scoring', () => {
     expect(totalImpact(q)).toBe(q.reduce((s, n) => s + n.score, 0));
   });
 });
+
+describe('archive skipping', () => {
+  it('excludes archived notes from queue', async () => {
+    const { scan, graph, rules } = await setup({
+      'archive/old.md': '---\ntitle: Old\n---\nNo links',
+      'a.md': '---\ntitle: A\n---\nBody',
+      'b.md': '---\nreviewed: 2026-11-30\n---\nBody [[a]]',
+    });
+    const q = buildQueue(scan, graph, rules);
+    expect(q.find((n) => n.path === 'archive/old.md')).toBeUndefined();
+  });
+});

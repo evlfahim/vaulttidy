@@ -6,6 +6,7 @@
 import type { NoteFile, ScanResult, VaultFS } from './scanner';
 import type { NoteGraph } from './graph';
 import type { RuleResult } from './rules';
+import { isArchivedPath } from './rules';
 
 export type ActionType = 'archive' | 'rewrite' | 'link' | 'mark-reviewed';
 
@@ -118,6 +119,7 @@ export function buildProposals(
   for (const finding of ruleResult.findings) {
     const note = notesByPath.get(finding.path);
     if (!note) continue;
+    if (isArchivedPath(note.path, cfg.archiveDir ?? 'archive')) continue;
 
     if (finding.rule === 'unreviewed') {
       const newContent = setFrontmatterField(note.content, cfg.reviewField, today);
@@ -133,7 +135,7 @@ export function buildProposals(
     } else if (finding.rule === 'stale') {
       const age = finding.ageDays ?? 0;
       if (age > (cfg.archiveAfterDays ?? 180)) {
-        const newPath = `${cfg.archiveDir}/${note.path}`;
+        const newPath = isArchivedPath(note.path, cfg.archiveDir ?? 'archive') ? note.path : `${cfg.archiveDir}/${note.path}`;
         proposals.push({
           id: `archive:${note.path}`,
           type: 'archive',

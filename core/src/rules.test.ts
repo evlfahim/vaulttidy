@@ -62,3 +62,15 @@ describe('rule engine', () => {
     expect(d?.toISOString().slice(0, 10)).toBe('2026-06-01');
   });
 });
+
+describe('archive skipping', () => {
+  it('skips notes under archive/ in rules', async () => {
+    const { scan, graph } = await setup({
+      'archive/old.md': '---\ntitle: Old\n---\nNo links',
+      'a.md': '---\nreviewed: 2026-11-30\n---\nBody [[b]]',
+      'b.md': '---\nreviewed: 2026-11-30\n---\nBody [[a]]',
+    });
+    const r = evaluateRules(scan, graph, { staleDays: 30 }, NOW);
+    expect(r.findings.filter((f) => f.path === 'archive/old.md')).toHaveLength(0);
+  });
+});

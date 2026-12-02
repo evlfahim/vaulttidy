@@ -37,7 +37,7 @@ Obsidian plugin: core engine is UI-agnostic (pure TS, no Obsidian imports); the 
 - [x] 9. Add CLI entry point (vaulttidy scan/apply) sharing the core engine
 - [x] 10. Add Obsidian plugin adapter: commands + settings panel calling the core
 - [x] 11. Write README with how to run locally, how to use the CLI, and how to install the plugin
-- [ ] 12. Skip notes already under archive/ in rules/scoring so archived notes are not re-proposed
+- [x] 12. Skip notes already under archive/ in rules/scoring so archived notes are not re-proposed
 - [ ] 13. Fix CLI apply to prompt for confirmation (or fix README), and exit non-zero with a clear error on a missing vault
 - [ ] 14. Validate --stale-days and warn/fail on invalid values
 - [ ] 15. Document the web UI's sample-vault-only limitation and make plugin build output consistent (styles.css in dist)

@@ -12,6 +12,8 @@ export interface RuleConfig {
   reviewField?: string;
   /** Frontmatter fields treated as activity dates (default: reviewed, updated, modified, created). */
   activityFields?: string[];
+  /** Archive directory; notes under it are skipped (default 'archive'). */
+  archiveDir?: string;
 }
 
 export type RuleId = 'stale' | 'unlinked' | 'unreviewed';
@@ -31,6 +33,12 @@ export interface RuleResult {
 }
 
 const DEFAULT_ACTIVITY_FIELDS = ['reviewed', 'updated', 'modified', 'created'];
+
+/** True if the note path is inside the archive directory. */
+export function isArchivedPath(path: string, archiveDir = 'archive'): boolean {
+  const dir = archiveDir.replace(/\/+$/, '');
+  return path === dir || path.startsWith(dir + '/');
+}
 
 function parseISO(d: string): Date | undefined {
   const t = Date.parse(d + 'T00:00:00Z');
@@ -64,6 +72,7 @@ export function evaluateRules(
 ): RuleResult {
   const reviewField = config.reviewField ?? 'reviewed';
   const activityFields = config.activityFields ?? DEFAULT_ACTIVITY_FIELDS;
+  const archiveDir = config.archiveDir ?? 'archive';
   const findings: Finding[] = [];
   const byPath = new Map<string, RuleId[]>();
 
@@ -75,6 +84,7 @@ export function evaluateRules(
   };
 
   for (const note of scan.notes) {
+    if (isArchivedPath(note.path, archiveDir)) continue;
     // unreviewed: missing review marker
     const reviewRaw = note.frontmatter.dates[reviewField] ?? note.frontmatter.fields[reviewField];
     if (!reviewRaw) {
