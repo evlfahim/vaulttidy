@@ -29,7 +29,7 @@ Obsidian plugin: core engine is UI-agnostic (pure TS, no Obsidian imports); the 
 - [x] 1. Scaffold TypeScript project with Vite, Vitest and a core/ package with no UI imports
 - [x] 2. Implement vault scanner that walks .md files and parses frontmatter, wikilinks and dates
 - [x] 3. Build graph builder that computes inbound/outbound link counts and orphans
-- [ ] 4. Implement rule engine: stale (>N days), unlinked (0 inbound), unreviewed (missing review date)
+- [x] 4. Implement rule engine: stale (>N days), unlinked (0 inbound), unreviewed (missing review date)
 - [ ] 5. Add scoring and prioritization so the queue is ordered by impact
 - [ ] 6. Implement action proposals: archive, rewrite, link, mark-reviewed, each with a preview diff
 - [ ] 7. Add batch queue UI with one-click apply, undo and dry-run mode
