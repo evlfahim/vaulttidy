@@ -21,10 +21,12 @@ export interface CliOptions {
   json: boolean;
   dryRun: boolean;
   yes: boolean;
+  staleDaysError?: string;
 }
 
 export function parseArgs(argv: string[]): CliOptions {
   const opts: CliOptions = { command: 'help', staleDays: 90, json: false, dryRun: false, yes: false };
+  let staleDaysRaw: string | undefined;
   const args = [...argv];
   const cmd = args.shift();
   if (cmd === 'scan' || cmd === 'apply') opts.command = cmd;
@@ -33,14 +35,20 @@ export function parseArgs(argv: string[]): CliOptions {
   else { opts.command = 'help'; }
   while (args.length) {
     const a = args.shift()!;
-    if (a === '--stale-days' || a === '-s') opts.staleDays = Number(args.shift());
-    else if (a.startsWith('--stale-days=')) opts.staleDays = Number(a.slice('--stale-days='.length));
+    if (a === '--stale-days' || a === '-s') { staleDaysRaw = args.shift(); opts.staleDays = Number(staleDaysRaw); }
+    else if (a.startsWith('--stale-days=')) { staleDaysRaw = a.slice('--stale-days='.length); opts.staleDays = Number(staleDaysRaw); }
     else if (a === '--json') opts.json = true;
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--yes' || a === '-y') opts.yes = true;
     else if (!a.startsWith('-') && !opts.vaultPath) opts.vaultPath = a;
   }
-  if (!Number.isFinite(opts.staleDays) || opts.staleDays < 0) opts.staleDays = 90;
+  if (staleDaysRaw !== undefined) {
+    const n = Number(staleDaysRaw);
+    if (staleDaysRaw.trim() === '' || !Number.isFinite(n) || !Number.isInteger(n) || n < 0) {
+      opts.staleDaysError = `invalid --stale-days value: "${staleDaysRaw}" (expected a non-negative integer)`;
+      opts.staleDays = 90;
+    }
+  }
   return opts;
 }
 
@@ -71,6 +79,7 @@ export async function run(
   const opts = parseArgs(argv);
   if (opts.command === 'help') { out(HELP); return 0; }
   if (opts.command === 'version') { out(VERSION); return 0; }
+  if (opts.staleDaysError) { out(`Error: ${opts.staleDaysError}`); return 2; }
   if (!opts.vaultPath) { out('Error: vault path required\n\n' + HELP); return 2; }
 
   const vaultPath = path.resolve(opts.vaultPath);

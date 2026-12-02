@@ -92,3 +92,28 @@ describe('missing vault and confirmation', () => {
     await fs.rm(dir, { recursive: true, force: true });
   });
 });
+
+describe('--stale-days validation', () => {
+  it('rejects non-numeric value', async () => {
+    const lines: string[] = [];
+    const code = await run(['scan', '/tmp/vault', '--stale-days', 'abc'], (s) => lines.push(s));
+    expect(code).toBe(2);
+    expect(lines.join('\n')).toContain('invalid --stale-days');
+  });
+  it('rejects negative value', async () => {
+    const lines: string[] = [];
+    const code = await run(['scan', '/tmp/vault', '--stale-days=-5'], (s) => lines.push(s));
+    expect(code).toBe(2);
+  });
+  it('rejects non-integer value', async () => {
+    const lines: string[] = [];
+    const code = await run(['scan', '/tmp/vault', '--stale-days', '1.5'], (s) => lines.push(s));
+    expect(code).toBe(2);
+  });
+  it('accepts zero', async () => {
+    const lines: string[] = [];
+    const code = await run(['scan', '/tmp/vault', '--stale-days', '0'], (s) => lines.push(s));
+    // vault missing -> 2, but not the stale-days error
+    expect(lines.join('\n')).not.toContain('invalid --stale-days');
+  });
+});
