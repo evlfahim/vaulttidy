@@ -1,0 +1,9 @@
+export const VERSION = '0.1.0';
+
+export interface VaultTidyConfig {
+  staleDays: number;
+}
+
+export const DEFAULT_CONFIG: VaultTidyConfig = {
+  staleDays: 90,
+};
