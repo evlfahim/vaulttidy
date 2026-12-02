@@ -12,3 +12,8 @@ await build({
   external: ['obsidian', 'node:fs', 'node:path'],
   logLevel: 'info',
 });
+
+// Copy styles.css into dist so the build output is self-contained.
+const { copyFile } = await import('node:fs/promises');
+await copyFile(path.join(root, 'styles.css'), path.join(root, 'dist', 'styles.css'));
+console.log('Copied styles.css -> dist/styles.css');

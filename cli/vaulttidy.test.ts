@@ -112,7 +112,7 @@ describe('--stale-days validation', () => {
   });
   it('accepts zero', async () => {
     const lines: string[] = [];
-    const code = await run(['scan', '/tmp/vault', '--stale-days', '0'], (s) => lines.push(s));
+    await run(['scan', '/tmp/vault', '--stale-days', '0'], (s) => lines.push(s));
     // vault missing -> 2, but not the stale-days error
     expect(lines.join('\n')).not.toContain('invalid --stale-days');
   });

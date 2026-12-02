@@ -29,6 +29,8 @@ npm test           # Vitest (53 tests)
 npm run build      # typecheck + production build
 ```
 
+**Limitation:** the web UI currently ships with a built-in sample vault only — it does not yet read a real vault from disk (use the CLI or the Obsidian plugin for real vaults).
+
 The web UI opens a batch queue: stats header (flagged notes, impact score, applied/pending), dry-run toggle, Apply all / Undo last / Reset, and per-proposal cards with type badge, score, description, diff preview and an Apply button. Rewrite proposals show an LLM (or rule-based fallback) suggestion when Ollama is reachable.
 
 ## CLI
@@ -55,7 +57,7 @@ Build:
 npm run plugin:build   # bundles plugin/main.ts -> plugin/dist/main.js
 ```
 
-Install: copy `plugin/dist/main.js`, `plugin/manifest.json` and `plugin/styles.css` into your vault's `.obsidian/plugins/vaulttidy/` folder, then enable "VaultTidy" in Settings → Community plugins.
+Install: copy `plugin/dist/main.js`, `plugin/dist/styles.css` and `plugin/manifest.json` into your vault's `.obsidian/plugins/vaulttidy/` folder, then enable "VaultTidy" in Settings → Community plugins.
 
 Commands (Command palette):
 - `VaultTidy: Scan vault and show proposals` — opens a modal listing flagged notes and proposals, with an "Apply all" button.

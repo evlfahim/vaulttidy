@@ -40,4 +40,4 @@ Obsidian plugin: core engine is UI-agnostic (pure TS, no Obsidian imports); the 
 - [x] 12. Skip notes already under archive/ in rules/scoring so archived notes are not re-proposed
 - [x] 13. Fix CLI apply to prompt for confirmation (or fix README), and exit non-zero with a clear error on a missing vault
 - [x] 14. Validate --stale-days and warn/fail on invalid values
-- [ ] 15. Document the web UI's sample-vault-only limitation and make plugin build output consistent (styles.css in dist)
+- [x] 15. Document the web UI's sample-vault-only limitation and make plugin build output consistent (styles.css in dist)
