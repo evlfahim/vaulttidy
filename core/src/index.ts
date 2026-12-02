@@ -7,3 +7,5 @@ export interface VaultTidyConfig {
 export const DEFAULT_CONFIG: VaultTidyConfig = {
   staleDays: 90,
 };
+
+export * from './scanner';

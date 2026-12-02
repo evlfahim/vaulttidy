@@ -1,0 +1,1 @@
+- 2026-12-02 19:06 Step 1 done: Scaffolded VaultTidy: npm workspaces with core/ (pure TS, no UI imports) and web/ (Vite). Added TypeScript strict config, Vitest, vite.config.ts, vitest.config.ts, placeholder core engine (VERSION + default config) with passing tests, and a minimal web entry. Verified: npm test (2 passing), npm run typecheck, npm run build all succeed. Committed.
